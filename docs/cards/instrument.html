@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      width: 500px; height: 375px; padding: 36px;
+      background: #0b0f14; color: #e8edf2;
+      font: 15px/1.5 system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .offer { color: #96a3b0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { font-size: 1.35rem; line-height: 1.2; margin: 8px 0 12px; }
+    pre {
+      font: 11px/1.55 ui-monospace, Menlo, Consolas, monospace;
+      background: #11161d; border: 1px solid #26303b; border-radius: 8px;
+      padding: 14px; color: #96a3b0; overflow: hidden;
+    }
+    .ok { color: #3fbf7f; } .warn { color: #e0b040; }
+    footer {
+      border-top: 1px solid #26303b; padding-top: 10px;
+      color: #96a3b0; font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <p class="offer">The instrument</p>
+    <h1>retrieve → cite → verify → refuse</h1>
+<pre>$ python -m docs_answer answer "How do I bake bread?"
+score 0.309 · coverage 0.00
+<span class="warn">refusal:</span> the corpus does not contain
+enough evidence — I refuse rather than guess.
+
+$ python -m docs_answer eval
+<span class="ok">42/42</span> · source-hit 96.7% · citations 100%</pre>
+  </div>
+  <footer>SQLite FTS5 + hashed-vector cosine + heading match · score and coverage both must pass before a word is written.</footer>
+</body>
+</html>

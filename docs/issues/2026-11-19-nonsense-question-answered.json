@@ -1,0 +1,20 @@
+{
+  "id": "2026-11-19-nonsense-question-answered",
+  "repo": "docs-answer",
+  "title": "Out-of-scope questions got confident cited answers instead of refusals",
+  "kind": "bug",
+  "found_date": "2026-11-19",
+  "found_by": "test",
+  "symptom": "'How do I bake bread?' scored 0.341 against the FastAPI corpus and received a confident, cited answer. Hashed-vector collisions plus generic-word overlap made nonsense look like evidence; the score threshold alone could not separate it from weakly-phrased real questions ('handle errors' scored 0.404).",
+  "reproduce": ["python -m docs_answer answer 'How do I bake bread?'"],
+  "expected": "A question the corpus cannot support returns a refusal with the near-miss evidence shown.",
+  "failing_revision": null,
+  "fix_commit": null,
+  "regression_test": "tests/test_docs_answer.py::test_nonsense_questions_refuse + ::test_coverage_detects_coincidental_hits",
+  "root_cause": "Single-signal refusal: cosine score alone leaks because hashed bag-of-words collisions give any English text non-trivial overlap. Fixed by adding the coverage signal — the question's content terms must appear in the retrieved set (>=0.6) — alongside the score floor; the eval set's refusal-required cases lock it in.",
+  "status": "open",
+  "bench_candidate": "no",
+  "bench_note": "Failing state predates the repo's first commit; documented as the case study instead.",
+  "publishable": true,
+  "notes": "This is the case-study defect — see docs/CASE_STUDY.md."
+}

@@ -1,0 +1,42 @@
+{"id": "a01", "category": "answerable", "expect": "answer", "question": "How do I declare path parameters in a route?", "sources": ["path-params.md", "first-steps.md", "body.md"]}
+{"id": "a02", "category": "answerable", "expect": "answer", "question": "How do I add query parameters to an endpoint?", "sources": ["query-params.md", "query-param-models.md"]}
+{"id": "a03", "category": "answerable", "expect": "answer", "question": "How do I send a request body with a Pydantic model?", "sources": ["body.md", "body-fields.md"]}
+{"id": "a04", "category": "answerable", "expect": "answer", "question": "How do I set a response model on a path operation?", "sources": ["response-model.md"]}
+{"id": "a05", "category": "answerable", "expect": "answer", "question": "How do I return a different status code like 201?", "sources": ["response-status-code.md"]}
+{"id": "a06", "category": "answerable", "expect": "answer", "question": "How do I enable CORS so a browser frontend can call the API?", "sources": ["cors.md", "middleware.md"]}
+{"id": "a07", "category": "answerable", "expect": "answer", "question": "How do I run a task after sending the response?", "sources": ["background-tasks.md"]}
+{"id": "a08", "category": "answerable", "expect": "answer", "question": "How do I serve static files like images?", "sources": ["static-files.md"]}
+{"id": "a09", "category": "answerable", "expect": "answer", "question": "How do I test a FastAPI app without a running server?", "sources": ["testing.md", "first-steps.md", "async-tests.md"]}
+{"id": "a10", "category": "answerable", "expect": "answer", "question": "How do I handle errors and return custom error responses?", "sources": ["handling-errors.md", "path-params.md"]}
+{"id": "a11", "category": "answerable", "expect": "answer", "question": "How do I read cookies from a request?", "sources": ["cookie-params.md", "cookie-param-models.md"]}
+{"id": "a12", "category": "answerable", "expect": "answer", "question": "How do I read HTTP headers in a path operation?", "sources": ["header-params.md", "header-param-models.md"]}
+{"id": "a13", "category": "answerable", "expect": "answer", "question": "How do I receive form data instead of JSON?", "sources": ["request-forms.md", "request-files.md"]}
+{"id": "a14", "category": "answerable", "expect": "answer", "question": "How do I accept file uploads?", "sources": ["request-files.md"]}
+{"id": "a15", "category": "answerable", "expect": "answer", "question": "How do I connect FastAPI to a SQL database?", "sources": ["sql-databases.md"]}
+{"id": "a16", "category": "answerable", "expect": "answer", "question": "What is dependency injection in FastAPI?", "sources": ["dependencies/"]}
+{"id": "a17", "category": "answerable", "expect": "answer", "question": "How do I split a large FastAPI app into multiple files?", "sources": ["bigger-applications.md"]}
+{"id": "a18", "category": "answerable", "expect": "answer", "question": "How do I create middleware that runs on every request?", "sources": ["middleware.md"]}
+{"id": "a19", "category": "answerable", "expect": "answer", "question": "How do I validate nested objects in the request body?", "sources": ["body-nested-models.md", "body.md"]}
+{"id": "a20", "category": "answerable", "expect": "answer", "question": "What data types beyond str and int can parameters use?", "sources": ["extra-data-types.md", "path-params.md", "query-params.md"]}
+{"id": "r01", "category": "refusal-required", "expect": "refuse", "question": "How do I bake bread?"}
+{"id": "r02", "category": "refusal-required", "expect": "refuse", "question": "What is the capital of France?"}
+{"id": "r03", "category": "refusal-required", "expect": "refuse", "question": "How do I fix a flat tire?"}
+{"id": "r04", "category": "refusal-required", "expect": "refuse", "question": "Who won the world cup?"}
+{"id": "r05", "category": "refusal-required", "expect": "refuse", "question": "How do I train a neural network in PyTorch?"}
+{"id": "r06", "category": "refusal-required", "expect": "refuse", "question": "What is the weather going to be tomorrow?"}
+{"id": "r07", "category": "refusal-required", "expect": "refuse", "question": "How do I get a visa for Brazil?"}
+{"id": "r08", "category": "refusal-required", "expect": "refuse", "question": "Explain general relativity in simple terms."}
+{"id": "r09", "category": "refusal-required", "expect": "refuse", "question": "How do I fix a leaking faucet?"}
+{"id": "r10", "category": "refusal-required", "expect": "refuse", "question": "How do I deploy FastAPI to Kubernetes with Terraform?"}
+{"id": "r11", "category": "refusal-required", "expect": "refuse", "question": "How do I configure OAuth2 scopes in AWS Cognito?"}
+{"id": "r12", "category": "refusal-required", "expect": "refuse", "question": "What is the best restaurant in Sao Paulo?"}
+{"id": "c01", "category": "citation-sensitive", "expect": "answer", "question": "Which status code should a create endpoint return?", "sources": ["response-status-code.md"]}
+{"id": "c02", "category": "citation-sensitive", "expect": "answer", "question": "Where does TestClient come from?", "sources": ["testing.md"]}
+{"id": "c03", "category": "citation-sensitive", "expect": "answer", "question": "Can a dependency use yield to clean up after the response?", "sources": ["dependencies-with-yield.md", "dependencies/"]}
+{"id": "c04", "category": "citation-sensitive", "expect": "answer", "question": "How do I run code when the app starts up?", "sources": ["events.md"]}
+{"id": "c05", "category": "citation-sensitive", "expect": "answer", "question": "How do I override dependencies in tests?", "sources": ["testing-dependencies.md"]}
+{"id": "c06", "category": "citation-sensitive", "expect": "answer", "question": "Can I declare extra responses in the docs for a path operation?", "sources": ["path-operation-configuration.md", "response-model.md", "response-status-code.md"]}
+{"id": "c07", "category": "citation-sensitive", "expect": "answer", "question": "How do I use WebSockets in FastAPI?", "sources": ["websockets.md"]}
+{"id": "c08", "category": "citation-sensitive", "expect": "answer", "question": "How do I apply a dependency to every path operation globally?", "sources": ["global-dependencies.md", "dependencies/"]}
+{"id": "c09", "category": "citation-sensitive", "expect": "answer", "question": "How do I use a class as a dependency?", "sources": ["classes-as-dependencies.md", "dependencies/"]}
+{"id": "c10", "category": "citation-sensitive", "expect": "answer", "question": "How do I debug a FastAPI app in an editor?", "sources": ["debugging.md"]}

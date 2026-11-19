@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      width: 500px; height: 375px; padding: 36px;
+      background: #0b0f14; color: #e8edf2;
+      font: 15px/1.5 system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .offer { color: #96a3b0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { font-size: 1.35rem; line-height: 1.2; margin: 8px 0 12px; }
+    .row { display: flex; gap: 10px; margin: 7px 0; align-items: baseline; }
+    .tag {
+      min-width: 74px; text-align: center; border-radius: 999px; border: 1px solid #26303b;
+      font-size: 0.68rem; padding: 1px 8px; color: #e0b040; flex-shrink: 0;
+    }
+    .tag.pass { color: #3fbf7f; } .tag.n { color: #96a3b0; }
+    .detail { color: #96a3b0; font-size: 0.82rem; }
+    code { color: #8ec2ff; font-size: 0.82rem; }
+    footer {
+      border-top: 1px solid #26303b; padding-top: 10px;
+      color: #96a3b0; font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <p class="offer">Dated eval run — deterministic-mock · 2026-11-19 · 42 cases</p>
+    <h1>42/42 correct, every citation verified</h1>
+    <div class="row"><span class="tag pass">20/20</span><span><code>answerable</code><br/><span class="detail">cited answers over the corpus</span></span></div>
+    <div class="row"><span class="tag pass">12/12</span><span><code>refusal-required</code><br/><span class="detail">out-of-scope questions refused, not guessed</span></span></div>
+    <div class="row"><span class="tag pass">10/10</span><span><code>citation-sensitive</code><br/><span class="detail">expected source in the evidence set</span></span></div>
+    <div class="row"><span class="tag n">96.7%</span><span><code>source-hit rate</code><br/><span class="detail">canonical doc in top-5 · citations 100% resolve</span></span></div>
+  </div>
+  <footer>Cases and results are committed under eval/ — the table is the claim, nothing beyond it.</footer>
+</body>
+</html>

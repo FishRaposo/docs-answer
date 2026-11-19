@@ -1,0 +1,20 @@
+{
+  "id": "2026-11-19-canonical-doc-retrieval-miss",
+  "repo": "docs-answer",
+  "title": "Canonical docs missed or outranked by adjacent docs for direct questions",
+  "kind": "bug",
+  "found_date": "2026-11-19",
+  "found_by": "test",
+  "symptom": "'How do I declare path parameters' ranked body.md above path-params.md; 'dependency injection' hit background-tasks.md; 'run code when the app starts up' missed events.md entirely; 'debug in an editor' missed debugging.md.",
+  "reproduce": ["python -m docs_answer answer 'How do I run code when the app starts up?'"],
+  "expected": "The doc that is *about* the asked topic reaches the evidence set.",
+  "failing_revision": null,
+  "fix_commit": null,
+  "regression_test": "tests/test_docs_answer.py::test_expected_source_in_evidence (parametrized)",
+  "root_cause": "Chunk text alone is a weak signal for 'what is this doc about'. Three fixes: a heading/filename-match candidate pass so titled docs always enter the union, a title-coverage bonus (0.25 x share of heading/path terms matched), and a per-source cap (<=2 chunks) so one verbose doc cannot crowd out the canonical one.",
+  "status": "open",
+  "bench_candidate": "no",
+  "bench_note": "Failing state predates the repo's first commit.",
+  "publishable": true,
+  "notes": "c10 (debugging.md) remains a documented source-hit miss in docs/EVALS.md — reported, not hidden."
+}

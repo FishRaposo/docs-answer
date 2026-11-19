@@ -1,0 +1,20 @@
+{
+  "id": "2026-11-19-retrieve-missing-cosine-import",
+  "repo": "docs-answer",
+  "title": "retrieve.py crashes with NameError: cosine is not defined",
+  "kind": "bug",
+  "found_date": "2026-11-19",
+  "found_by": "test",
+  "symptom": "First retrieval run crashed: NameError: name 'cosine' is not defined — the function was used in the merge step but never imported.",
+  "reproduce": ["python -m docs_answer ingest", "python - <<'EOF'\nfrom docs_answer.store import Store\nfrom docs_answer.retrieve import retrieve\nretrieve(Store('data/docs_answer.db'), 'query parameters')\nEOF"],
+  "expected": "retrieve() returns a ranked passage list.",
+  "failing_revision": null,
+  "fix_commit": null,
+  "regression_test": "tests/test_docs_answer.py::test_retrieve_returns_passages",
+  "root_cause": "cosine was called in retrieve() without being imported; caught on the first live retrieval, before the repo's first commit.",
+  "status": "open",
+  "bench_candidate": "no",
+  "bench_note": "Failing state predates the repo's first commit (initial bring-up); no committed failing revision exists.",
+  "publishable": true,
+  "notes": ""
+}

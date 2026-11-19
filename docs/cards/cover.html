@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      width: 500px; height: 375px; padding: 36px;
+      background: #0b0f14; color: #e8edf2;
+      font: 16px/1.5 system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .offer { color: #96a3b0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 8px 0; }
+    .line { color: #96a3b0; font-size: 1rem; }
+    footer {
+      border-top: 1px solid #26303b; padding-top: 10px;
+      color: #e0b040; font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <p class="offer">RAG over real docs, honest refusals · L4/G4</p>
+    <h1>Docs Answer</h1>
+    <p class="line">Cited answers over a committed FastAPI corpus — every claim points at a retrieved passage, and a question without evidence gets a refusal, not a guess. Deterministic local engine; no key, no model call on the default path.</p>
+  </div>
+  <footer>Limit: one 38-doc tutorial corpus · mock answerer, no accuracy claim beyond the dated eval table in the repo.</footer>
+</body>
+</html>

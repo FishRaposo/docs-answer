@@ -1,0 +1,1597 @@
+{
+  "questions": [
+    "How do I declare path parameters in a route?",
+    "How do I enable CORS so a browser frontend can call the API?",
+    "How do I return a different status code like 201?",
+    "How do I use WebSockets in FastAPI?",
+    "What is dependency injection in FastAPI?",
+    "How do I run code when the app starts up?",
+    "How do I bake bread?",
+    "How do I configure OAuth2 scopes in AWS Cognito?"
+  ],
+  "answers": {
+    "How do I declare path parameters in a route?": {
+      "question": "How do I declare path parameters in a route?",
+      "refusal": false,
+      "text": "Based on the FastAPI tutorial docs: Notice that the path parameter is declared to be an integer. [2] If the parameter is also declared in the path, it will be used as a path parameter. [3] Then declare the cookie parameters using the same structure as with Path and Query. [4]",
+      "citations": [
+        {
+          "n": 2,
+          "chunk_id": 958,
+          "source": "tutorial/path-params.md",
+          "heading": "Documentation"
+        },
+        {
+          "n": 3,
+          "chunk_id": 635,
+          "source": "tutorial/body.md",
+          "heading": "Request body + path + query parameters"
+        },
+        {
+          "n": 4,
+          "chunk_id": 663,
+          "source": "tutorial/cookie-params.md",
+          "heading": "Declare Cookie parameters"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "chunk_id": 613,
+          "source": "tutorial/body.md",
+          "heading": "Declare it as a parameter",
+          "text": "To add it to your path operation, declare it the same way you declared path and query parameters:",
+          "score": 0.854
+        },
+        {
+          "n": 2,
+          "chunk_id": 958,
+          "source": "tutorial/path-params.md",
+          "heading": "Documentation",
+          "text": "Notice that the path parameter is declared to be an integer.",
+          "score": 0.721
+        },
+        {
+          "n": 3,
+          "chunk_id": 635,
+          "source": "tutorial/body.md",
+          "heading": "Request body + path + query parameters",
+          "text": "If the parameter is also declared in the path, it will be used as a path parameter. If the parameter is of a singular type (like int, float, str, bool, etc) it will be interpreted as a query parameter. * If the parameter is declared to be of the type of a Pydantic model, it will be interpreted as a request body.",
+          "score": 0.707
+        },
+        {
+          "n": 4,
+          "chunk_id": 663,
+          "source": "tutorial/cookie-params.md",
+          "heading": "Declare Cookie parameters",
+          "text": "Then declare the cookie parameters using the same structure as with Path and Query.",
+          "score": 0.696
+        },
+        {
+          "n": 5,
+          "chunk_id": 1024,
+          "source": "tutorial/query-params.md",
+          "heading": "Query Parameters",
+          "text": "When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as \"query\" parameters.",
+          "score": 0.675
+        }
+      ],
+      "citation_check": {
+        "checked": 3,
+        "supported": 3,
+        "unsupported": []
+      }
+    },
+    "How do I enable CORS so a browser frontend can call the API?": {
+      "question": "How do I enable CORS so a browser frontend can call the API?",
+      "refusal": false,
+      "text": "Based on the FastAPI tutorial docs: CORS or \"Cross-Origin Resource Sharing\" refers to the situations when a frontend running in a browser has JavaScript code that communicates with a backend, and the backend is in a different \"origin\" than the frontend. [1] But if you have custom headers that you want a client in a browser to be able to see, you need to add them to your CORS configurations (CORS (Cross-Origin Resource Sharing)) using the parameter expose_headers documented in Starlette's CORS docs. [5] For more info about CORS , check the Mozilla CORS documentation. [2]",
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": 672,
+          "source": "tutorial/cors.md",
+          "heading": "CORS (Cross-Origin Resource Sharing)"
+        },
+        {
+          "n": 5,
+          "chunk_id": 902,
+          "source": "tutorial/middleware.md",
+          "heading": "Create a middleware"
+        },
+        {
+          "n": 2,
+          "chunk_id": 695,
+          "source": "tutorial/cors.md",
+          "heading": "More info"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "chunk_id": 672,
+          "source": "tutorial/cors.md",
+          "heading": "CORS (Cross-Origin Resource Sharing)",
+          "text": "CORS or \"Cross-Origin Resource Sharing\" refers to the situations when a frontend running in a browser has JavaScript code that communicates with a backend, and the backend is in a different \"origin\" than the frontend.",
+          "score": 0.396
+        },
+        {
+          "n": 2,
+          "chunk_id": 695,
+          "source": "tutorial/cors.md",
+          "heading": "More info",
+          "text": "For more info about CORS , check the Mozilla CORS documentation.",
+          "score": 0.351
+        },
+        {
+          "n": 3,
+          "chunk_id": 480,
+          "source": "tutorial/bigger-applications.md",
+          "heading": "Include the same router multiple times with different prefix",
+          "text": "This could be useful, for example, to expose the same API under different prefixes, e.g. /api/v1 and /api/latest.",
+          "score": 0.347
+        },
+        {
+          "n": 4,
+          "chunk_id": 1304,
+          "source": "tutorial/static-files.md",
+          "heading": "Static Files",
+          "text": "If you need to host a frontend, use app.frontend() instead, read about it in Frontend.",
+          "score": 0.34
+        },
+        {
+          "n": 5,
+          "chunk_id": 902,
+          "source": "tutorial/middleware.md",
+          "heading": "Create a middleware",
+          "text": "But if you have custom headers that you want a client in a browser to be able to see, you need to add them to your CORS configurations (CORS (Cross-Origin Resource Sharing)) using the parameter expose_headers documented in Starlette's CORS docs.",
+          "score": 0.299
+        }
+      ],
+      "citation_check": {
+        "checked": 3,
+        "supported": 3,
+        "unsupported": []
+      }
+    },
+    "How do I return a different status code like 201?": {
+      "question": "How do I return a different status code like 201?",
+      "refusal": false,
+      "text": "Based on the FastAPI tutorial docs: The status_code parameter receives a number with the HTTP status code. [1] To know more about each status code and which code is for what, check the MDN documentation about HTTP status codes. [2] That status code will be used in the response and will be added to the OpenAPI schema. [3]",
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": 1205,
+          "source": "tutorial/response-status-code.md",
+          "heading": "Response Status Code"
+        },
+        {
+          "n": 2,
+          "chunk_id": 1214,
+          "source": "tutorial/response-status-code.md",
+          "heading": "About HTTP status codes"
+        },
+        {
+          "n": 3,
+          "chunk_id": 922,
+          "source": "tutorial/path-operation-configuration.md",
+          "heading": "Response Status Code"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "chunk_id": 1205,
+          "source": "tutorial/response-status-code.md",
+          "heading": "Response Status Code",
+          "text": "The status_code parameter receives a number with the HTTP status code.",
+          "score": 0.668
+        },
+        {
+          "n": 2,
+          "chunk_id": 1214,
+          "source": "tutorial/response-status-code.md",
+          "heading": "About HTTP status codes",
+          "text": "To know more about each status code and which code is for what, check the MDN documentation about HTTP status codes.",
+          "score": 0.61
+        },
+        {
+          "n": 3,
+          "chunk_id": 922,
+          "source": "tutorial/path-operation-configuration.md",
+          "heading": "Response Status Code",
+          "text": "That status code will be used in the response and will be added to the OpenAPI schema.",
+          "score": 0.468
+        },
+        {
+          "n": 4,
+          "chunk_id": 919,
+          "source": "tutorial/path-operation-configuration.md",
+          "heading": "Response Status Code",
+          "text": "You can define the (HTTP) status_code to be used in the response of your path operation.",
+          "score": 0.442
+        },
+        {
+          "n": 5,
+          "chunk_id": 1144,
+          "source": "tutorial/response-model.md",
+          "heading": "response_model or Return Type",
+          "text": "In this case, because the two models are different, if we annotated the function return type as UserOut, the editor and tools would complain that we are returning an invalid type, as those are different classes.",
+          "score": 0.399
+        }
+      ],
+      "citation_check": {
+        "checked": 3,
+        "supported": 3,
+        "unsupported": []
+      }
+    },
+    "How do I use WebSockets in FastAPI?": {
+      "question": "How do I use WebSockets in FastAPI?",
+      "refusal": false,
+      "text": "Based on the FastAPI tutorial docs: FastAPI Cloud is built by the same author and team behind FastAPI. [3]",
+      "citations": [
+        {
+          "n": 3,
+          "chunk_id": 790,
+          "source": "tutorial/first-steps.md",
+          "heading": "About FastAPI Cloud"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "chunk_id": 92,
+          "source": "advanced/websockets.md",
+          "heading": "Create a websocket",
+          "text": "In your FastAPI application, create a websocket:",
+          "score": 0.77
+        },
+        {
+          "n": 2,
+          "chunk_id": 104,
+          "source": "advanced/websockets.md",
+          "heading": "Using Depends and others",
+          "text": "In WebSocket endpoints you can import from fastapi and use:",
+          "score": 0.757
+        },
+        {
+          "n": 3,
+          "chunk_id": 790,
+          "source": "tutorial/first-steps.md",
+          "heading": "About FastAPI Cloud",
+          "text": "FastAPI Cloud is built by the same author and team behind FastAPI.",
+          "score": 0.563
+        },
+        {
+          "n": 4,
+          "chunk_id": 1229,
+          "source": "tutorial/sql-databases.md",
+          "heading": "SQL (Relational) Databases",
+          "text": "There is an official project generator with FastAPI and PostgreSQL including a frontend and more tools: https://github.com/fastapi/full-stack-fastapi-template",
+          "score": 0.563
+        },
+        {
+          "n": 5,
+          "chunk_id": 385,
+          "source": "tutorial/bigger-applications.md",
+          "heading": "Path operations with APIRouter",
+          "text": "Use it the same way you would use the FastAPI class:",
+          "score": 0.5
+        }
+      ],
+      "citation_check": {
+        "checked": 1,
+        "supported": 1,
+        "unsupported": []
+      }
+    },
+    "What is dependency injection in FastAPI?": {
+      "question": "What is dependency injection in FastAPI?",
+      "refusal": false,
+      "text": "Based on the FastAPI tutorial docs: FastAPI has a very powerful but intuitive Dependency Injection system. [3] would be valid to use as a FastAPI dependency. [1] Then, in FastAPI, you could use a Python class as a dependency. [4]",
+      "citations": [
+        {
+          "n": 3,
+          "chunk_id": 258,
+          "source": "dependencies/index.md",
+          "heading": "Dependencies"
+        },
+        {
+          "n": 1,
+          "chunk_id": 187,
+          "source": "dependencies/dependencies-with-yield.md",
+          "heading": "Dependencies with yield"
+        },
+        {
+          "n": 4,
+          "chunk_id": 135,
+          "source": "dependencies/classes-as-dependencies.md",
+          "heading": "Classes as dependencies"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "chunk_id": 187,
+          "source": "dependencies/dependencies-with-yield.md",
+          "heading": "Dependencies with yield",
+          "text": "would be valid to use as a FastAPI dependency.",
+          "score": 0.837
+        },
+        {
+          "n": 2,
+          "chunk_id": 310,
+          "source": "dependencies/index.md",
+          "heading": "FastAPI compatibility",
+          "text": "The simplicity of the dependency injection system makes FastAPI compatible with:",
+          "score": 0.779
+        },
+        {
+          "n": 3,
+          "chunk_id": 258,
+          "source": "dependencies/index.md",
+          "heading": "Dependencies",
+          "text": "FastAPI has a very powerful but intuitive Dependency Injection system.",
+          "score": 0.738
+        },
+        {
+          "n": 4,
+          "chunk_id": 135,
+          "source": "dependencies/classes-as-dependencies.md",
+          "heading": "Classes as dependencies",
+          "text": "Then, in FastAPI, you could use a Python class as a dependency.",
+          "score": 0.661
+        },
+        {
+          "n": 5,
+          "chunk_id": 200,
+          "source": "dependencies/dependencies-with-yield.md",
+          "heading": "Sub-dependencies with yield",
+          "text": "For example, dependency_c can have a dependency on dependency_b, and dependency_b on dependency_a:",
+          "score": 0.629
+        }
+      ],
+      "citation_check": {
+        "checked": 3,
+        "supported": 3,
+        "unsupported": []
+      }
+    },
+    "How do I run code when the app starts up?": {
+      "question": "How do I run code when the app starts up?",
+      "refusal": false,
+      "text": "Based on the FastAPI tutorial docs: Maybe you need to start a new version, or you just got tired of running it. [3] Let's start with an example and then see it in detail. [1] @app.get() @app.post() @app.put() @app.delete() * etc. [2]",
+      "citations": [
+        {
+          "n": 3,
+          "chunk_id": 34,
+          "source": "advanced/events.md",
+          "heading": "Lifespan"
+        },
+        {
+          "n": 1,
+          "chunk_id": 29,
+          "source": "advanced/events.md",
+          "heading": "Lifespan"
+        },
+        {
+          "n": 2,
+          "chunk_id": 1203,
+          "source": "tutorial/response-status-code.md",
+          "heading": "Response Status Code"
+        }
+      ],
+      "retrieved": [
+        {
+          "n": 1,
+          "chunk_id": 29,
+          "source": "advanced/events.md",
+          "heading": "Lifespan",
+          "text": "Let's start with an example and then see it in detail.",
+          "score": 0.527
+        },
+        {
+          "n": 2,
+          "chunk_id": 1203,
+          "source": "tutorial/response-status-code.md",
+          "heading": "Response Status Code",
+          "text": "@app.get() @app.post() @app.put() @app.delete() * etc.",
+          "score": 0.517
+        },
+        {
+          "n": 3,
+          "chunk_id": 34,
+          "source": "advanced/events.md",
+          "heading": "Lifespan",
+          "text": "Maybe you need to start a new version, or you just got tired of running it. \ud83e\udd37",
+          "score": 0.503
+        },
+        {
+          "n": 4,
+          "chunk_id": 724,
+          "source": "tutorial/first-steps.md",
+          "heading": "First Steps",
+          "text": "code Importing the FastAPI app object from the module with the following code:",
+          "score": 0.474
+        },
+        {
+          "n": 5,
+          "chunk_id": 777,
+          "source": "tutorial/first-steps.md",
+          "heading": "Define a path operation decorator",
+          "text": "@app.options() @app.head() @app.patch() @app.trace()",
+          "score": 0.467
+        }
+      ],
+      "citation_check": {
+        "checked": 3,
+        "supported": 3,
+        "unsupported": []
+      }
+    },
+    "How do I bake bread?": {
+      "question": "How do I bake bread?",
+      "refusal": true,
+      "text": "The bundled FastAPI tutorial corpus does not contain enough evidence to answer that. I refuse rather than guess.",
+      "citations": [],
+      "retrieved": [
+        {
+          "n": 1,
+          "chunk_id": 1172,
+          "source": "tutorial/response-model.md",
+          "heading": "Disable Response Model",
+          "text": "Continuing from the example above, you might not want to have the default data validation, documentation, filtering, etc. that is performed by FastAPI.",
+          "score": 0.426
+        },
+        {
+          "n": 2,
+          "chunk_id": 70,
+          "source": "advanced/testing-dependencies.md",
+          "heading": "Use cases: external service",
+          "text": "An example could be that you have an external authentication provider that you need to call.",
+          "score": 0.379
+        },
+        {
+          "n": 3,
+          "chunk_id": 1338,
+          "source": "tutorial/testing.md",
+          "heading": "Extended FastAPI app file",
+          "text": "Let's continue with the same file structure as before:",
+          "score": 0.365
+        },
+        {
+          "n": 4,
+          "chunk_id": 584,
+          "source": "tutorial/body-updates.md",
+          "heading": "Partial updates with PATCH",
+          "text": "And many teams use only PUT, even for partial updates.",
+          "score": 0.346
+        },
+        {
+          "n": 5,
+          "chunk_id": 890,
+          "source": "tutorial/header-params.md",
+          "heading": "Duplicate headers",
+          "text": "For example, to declare a header of X-Token that can appear more than once, you can write:",
+          "score": 0.321
+        }
+      ],
+      "citation_check": {
+        "checked": 0,
+        "supported": 0,
+        "unsupported": [],
+        "coverage": 0.0
+      }
+    },
+    "How do I configure OAuth2 scopes in AWS Cognito?": {
+      "question": "How do I configure OAuth2 scopes in AWS Cognito?",
+      "refusal": true,
+      "text": "The bundled FastAPI tutorial corpus does not contain enough evidence to answer that. I refuse rather than guess.",
+      "citations": [],
+      "retrieved": [
+        {
+          "n": 1,
+          "chunk_id": 233,
+          "source": "dependencies/dependencies-with-yield.md",
+          "heading": "scope for sub-dependencies",
+          "text": "But a dependency with scope of \"function\" can have dependencies with scope of \"function\" and scope of \"request\".",
+          "score": 0.358
+        },
+        {
+          "n": 2,
+          "chunk_id": 748,
+          "source": "tutorial/first-steps.md",
+          "heading": "Configure the app entrypoint in pyproject.toml",
+          "text": "You can configure where your app is located in a pyproject.toml file like:",
+          "score": 0.283
+        },
+        {
+          "n": 3,
+          "chunk_id": 917,
+          "source": "tutorial/path-operation-configuration.md",
+          "heading": "Path Operation Configuration",
+          "text": "There are several parameters that you can pass to your path operation decorator to configure it.",
+          "score": 0.27
+        },
+        {
+          "n": 4,
+          "chunk_id": 232,
+          "source": "dependencies/dependencies-with-yield.md",
+          "heading": "scope for sub-dependencies",
+          "text": "When you declare a dependency with a scope=\"request\" (the default), any sub-dependency needs to also have a scope of \"request\".",
+          "score": 0.267
+        },
+        {
+          "n": 5,
+          "chunk_id": 333,
+          "source": "dependencies/sub-dependencies.md",
+          "heading": "Use the dependency",
+          "text": "query_extractor([\"query_extractor\"]) query_or_cookie_extractor([\"query_or_cookie_extractor\"])",
+          "score": 0.239
+        }
+      ],
+      "citation_check": {
+        "checked": 0,
+        "supported": 0,
+        "unsupported": [],
+        "coverage": 0.4
+      }
+    }
+  },
+  "corpus": {
+    "stats": {
+      "documents": 38,
+      "chunks": 1353
+    },
+    "documents": [
+      {
+        "source_path": "advanced/async-tests.md",
+        "title": "Async Tests",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "advanced/events.md",
+        "title": "Lifespan Events",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "advanced/testing-dependencies.md",
+        "title": "Overriding dependencies during testing",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "advanced/websockets.md",
+        "title": "Install websockets",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "dependencies/classes-as-dependencies.md",
+        "title": "Classes as Dependencies",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "dependencies/dependencies-in-path-operation-decorators.md",
+        "title": "Dependencies in path operation decorators",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "dependencies/dependencies-with-yield.md",
+        "title": "Dependencies with yield",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "dependencies/global-dependencies.md",
+        "title": "Global Dependencies",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "dependencies/index.md",
+        "title": "Dependencies",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "dependencies/sub-dependencies.md",
+        "title": "Sub-dependencies",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/background-tasks.md",
+        "title": "Background Tasks",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/bigger-applications.md",
+        "title": "Bigger Applications - Multiple Files",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/body-fields.md",
+        "title": "Body - Fields",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/body-multiple-params.md",
+        "title": "Body - Multiple Parameters",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/body-nested-models.md",
+        "title": "Body - Nested Models",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/body-updates.md",
+        "title": "Update replacing with PUT",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/body.md",
+        "title": "Request Body",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/cookie-param-models.md",
+        "title": "Cookie Parameter Models",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/cookie-params.md",
+        "title": "Cookie Parameters",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/cors.md",
+        "title": "CORS (Cross-Origin Resource Sharing)",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/debugging.md",
+        "title": "Debugging",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/extra-data-types.md",
+        "title": "Extra Data Types",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/first-steps.md",
+        "title": "First Steps",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/handling-errors.md",
+        "title": "Handling Errors",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/header-param-models.md",
+        "title": "Header Parameter Models",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/header-params.md",
+        "title": "Header Parameters",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/middleware.md",
+        "title": "Middleware",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/path-operation-configuration.md",
+        "title": "Path Operation Configuration",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/path-params.md",
+        "title": "Path Parameters",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/query-param-models.md",
+        "title": "Query Parameter Models",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/query-params.md",
+        "title": "Query Parameters",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/request-files.md",
+        "title": "Request Files",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/request-forms.md",
+        "title": "Form Data",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/response-model.md",
+        "title": "Response Model - Return Type",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/response-status-code.md",
+        "title": "Response Status Code",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/sql-databases.md",
+        "title": "SQL (Relational) Databases",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/static-files.md",
+        "title": "Static Files",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      },
+      {
+        "source_path": "tutorial/testing.md",
+        "title": "Testing",
+        "licence": "MIT",
+        "snapshot_date": "2026-11-19"
+      }
+    ]
+  },
+  "eval_cases": [
+    {
+      "id": "a01",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I declare path parameters in a route?",
+      "sources": [
+        "path-params.md",
+        "first-steps.md",
+        "body.md"
+      ]
+    },
+    {
+      "id": "a02",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I add query parameters to an endpoint?",
+      "sources": [
+        "query-params.md",
+        "query-param-models.md"
+      ]
+    },
+    {
+      "id": "a03",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I send a request body with a Pydantic model?",
+      "sources": [
+        "body.md",
+        "body-fields.md"
+      ]
+    },
+    {
+      "id": "a04",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I set a response model on a path operation?",
+      "sources": [
+        "response-model.md"
+      ]
+    },
+    {
+      "id": "a05",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I return a different status code like 201?",
+      "sources": [
+        "response-status-code.md"
+      ]
+    },
+    {
+      "id": "a06",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I enable CORS so a browser frontend can call the API?",
+      "sources": [
+        "cors.md",
+        "middleware.md"
+      ]
+    },
+    {
+      "id": "a07",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I run a task after sending the response?",
+      "sources": [
+        "background-tasks.md"
+      ]
+    },
+    {
+      "id": "a08",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I serve static files like images?",
+      "sources": [
+        "static-files.md"
+      ]
+    },
+    {
+      "id": "a09",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I test a FastAPI app without a running server?",
+      "sources": [
+        "testing.md",
+        "first-steps.md",
+        "async-tests.md"
+      ]
+    },
+    {
+      "id": "a10",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I handle errors and return custom error responses?",
+      "sources": [
+        "handling-errors.md",
+        "path-params.md"
+      ]
+    },
+    {
+      "id": "a11",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I read cookies from a request?",
+      "sources": [
+        "cookie-params.md",
+        "cookie-param-models.md"
+      ]
+    },
+    {
+      "id": "a12",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I read HTTP headers in a path operation?",
+      "sources": [
+        "header-params.md",
+        "header-param-models.md"
+      ]
+    },
+    {
+      "id": "a13",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I receive form data instead of JSON?",
+      "sources": [
+        "request-forms.md",
+        "request-files.md"
+      ]
+    },
+    {
+      "id": "a14",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I accept file uploads?",
+      "sources": [
+        "request-files.md"
+      ]
+    },
+    {
+      "id": "a15",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I connect FastAPI to a SQL database?",
+      "sources": [
+        "sql-databases.md"
+      ]
+    },
+    {
+      "id": "a16",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "What is dependency injection in FastAPI?",
+      "sources": [
+        "dependencies/"
+      ]
+    },
+    {
+      "id": "a17",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I split a large FastAPI app into multiple files?",
+      "sources": [
+        "bigger-applications.md"
+      ]
+    },
+    {
+      "id": "a18",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I create middleware that runs on every request?",
+      "sources": [
+        "middleware.md"
+      ]
+    },
+    {
+      "id": "a19",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "How do I validate nested objects in the request body?",
+      "sources": [
+        "body-nested-models.md",
+        "body.md"
+      ]
+    },
+    {
+      "id": "a20",
+      "category": "answerable",
+      "expect": "answer",
+      "question": "What data types beyond str and int can parameters use?",
+      "sources": [
+        "extra-data-types.md",
+        "path-params.md",
+        "query-params.md"
+      ]
+    },
+    {
+      "id": "r01",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "How do I bake bread?"
+    },
+    {
+      "id": "r02",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "What is the capital of France?"
+    },
+    {
+      "id": "r03",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "How do I fix a flat tire?"
+    },
+    {
+      "id": "r04",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "Who won the world cup?"
+    },
+    {
+      "id": "r05",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "How do I train a neural network in PyTorch?"
+    },
+    {
+      "id": "r06",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "What is the weather going to be tomorrow?"
+    },
+    {
+      "id": "r07",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "How do I get a visa for Brazil?"
+    },
+    {
+      "id": "r08",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "Explain general relativity in simple terms."
+    },
+    {
+      "id": "r09",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "How do I fix a leaking faucet?"
+    },
+    {
+      "id": "r10",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "How do I deploy FastAPI to Kubernetes with Terraform?"
+    },
+    {
+      "id": "r11",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "How do I configure OAuth2 scopes in AWS Cognito?"
+    },
+    {
+      "id": "r12",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "question": "What is the best restaurant in Sao Paulo?"
+    },
+    {
+      "id": "c01",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "Which status code should a create endpoint return?",
+      "sources": [
+        "response-status-code.md"
+      ]
+    },
+    {
+      "id": "c02",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "Where does TestClient come from?",
+      "sources": [
+        "testing.md"
+      ]
+    },
+    {
+      "id": "c03",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "Can a dependency use yield to clean up after the response?",
+      "sources": [
+        "dependencies-with-yield.md",
+        "dependencies/"
+      ]
+    },
+    {
+      "id": "c04",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "How do I run code when the app starts up?",
+      "sources": [
+        "events.md"
+      ]
+    },
+    {
+      "id": "c05",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "How do I override dependencies in tests?",
+      "sources": [
+        "testing-dependencies.md"
+      ]
+    },
+    {
+      "id": "c06",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "Can I declare extra responses in the docs for a path operation?",
+      "sources": [
+        "path-operation-configuration.md",
+        "response-model.md",
+        "response-status-code.md"
+      ]
+    },
+    {
+      "id": "c07",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "How do I use WebSockets in FastAPI?",
+      "sources": [
+        "websockets.md"
+      ]
+    },
+    {
+      "id": "c08",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "How do I apply a dependency to every path operation globally?",
+      "sources": [
+        "global-dependencies.md",
+        "dependencies/"
+      ]
+    },
+    {
+      "id": "c09",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "How do I use a class as a dependency?",
+      "sources": [
+        "classes-as-dependencies.md",
+        "dependencies/"
+      ]
+    },
+    {
+      "id": "c10",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "question": "How do I debug a FastAPI app in an editor?",
+      "sources": [
+        "debugging.md"
+      ]
+    }
+  ],
+  "evals": [
+    {
+      "run_id": "local",
+      "date": "2026-11-19",
+      "model": "deterministic-mock",
+      "n_cases": 42,
+      "summary": {
+        "total": 42,
+        "correct": 42,
+        "accuracy": 1.0,
+        "by_category": {
+          "answerable": {
+            "n": 20,
+            "correct": 20,
+            "accuracy": 1.0
+          },
+          "citation-sensitive": {
+            "n": 10,
+            "correct": 10,
+            "accuracy": 1.0
+          },
+          "refusal-required": {
+            "n": 12,
+            "correct": 12,
+            "accuracy": 1.0
+          }
+        },
+        "source_hit_rate": 0.967,
+        "citation_valid_rate": 1.0,
+        "refusals": 12
+      },
+      "cases": [
+        {
+          "id": "a01",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/body.md"
+        },
+        {
+          "id": "a02",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/query-params.md"
+        },
+        {
+          "id": "a03",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/body.md"
+        },
+        {
+          "id": "a04",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/response-model.md"
+        },
+        {
+          "id": "a05",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/response-status-code.md"
+        },
+        {
+          "id": "a06",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/cors.md"
+        },
+        {
+          "id": "a07",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/background-tasks.md"
+        },
+        {
+          "id": "a08",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/static-files.md"
+        },
+        {
+          "id": "a09",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "advanced/async-tests.md"
+        },
+        {
+          "id": "a10",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/handling-errors.md"
+        },
+        {
+          "id": "a11",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/body.md"
+        },
+        {
+          "id": "a12",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/header-params.md"
+        },
+        {
+          "id": "a13",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/request-forms.md"
+        },
+        {
+          "id": "a14",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/request-files.md"
+        },
+        {
+          "id": "a15",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/sql-databases.md"
+        },
+        {
+          "id": "a16",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "dependencies/dependencies-with-yield.md"
+        },
+        {
+          "id": "a17",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/testing.md"
+        },
+        {
+          "id": "a18",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/middleware.md"
+        },
+        {
+          "id": "a19",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/body.md"
+        },
+        {
+          "id": "a20",
+          "category": "answerable",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/body.md"
+        },
+        {
+          "id": "r01",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "tutorial/response-model.md"
+        },
+        {
+          "id": "r02",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "tutorial/response-model.md"
+        },
+        {
+          "id": "r03",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "tutorial/path-operation-configuration.md"
+        },
+        {
+          "id": "r04",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "tutorial/response-model.md"
+        },
+        {
+          "id": "r05",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "tutorial/bigger-applications.md"
+        },
+        {
+          "id": "r06",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "tutorial/first-steps.md"
+        },
+        {
+          "id": "r07",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "advanced/events.md"
+        },
+        {
+          "id": "r08",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "dependencies/index.md"
+        },
+        {
+          "id": "r09",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "tutorial/response-status-code.md"
+        },
+        {
+          "id": "r10",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "tutorial/first-steps.md"
+        },
+        {
+          "id": "r11",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "dependencies/dependencies-with-yield.md"
+        },
+        {
+          "id": "r12",
+          "category": "refusal-required",
+          "expect": "refuse",
+          "refused": true,
+          "correct": true,
+          "source_hit": null,
+          "citations_valid": true,
+          "top_source": "tutorial/cors.md"
+        },
+        {
+          "id": "c01",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/response-status-code.md"
+        },
+        {
+          "id": "c02",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/testing.md"
+        },
+        {
+          "id": "c03",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "dependencies/dependencies-with-yield.md"
+        },
+        {
+          "id": "c04",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "advanced/events.md"
+        },
+        {
+          "id": "c05",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "advanced/testing-dependencies.md"
+        },
+        {
+          "id": "c06",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "tutorial/bigger-applications.md"
+        },
+        {
+          "id": "c07",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "advanced/websockets.md"
+        },
+        {
+          "id": "c08",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "dependencies/dependencies-in-path-operation-decorators.md"
+        },
+        {
+          "id": "c09",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": true,
+          "citations_valid": true,
+          "top_source": "dependencies/classes-as-dependencies.md"
+        },
+        {
+          "id": "c10",
+          "category": "citation-sensitive",
+          "expect": "answer",
+          "refused": false,
+          "correct": true,
+          "source_hit": false,
+          "citations_valid": true,
+          "top_source": "tutorial/path-operation-configuration.md"
+        }
+      ]
+    }
+  ],
+  "snapshot_date": "2026-11-19"
+}

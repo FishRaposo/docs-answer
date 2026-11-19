@@ -1,0 +1,453 @@
+{
+  "run_id": "local",
+  "date": "2026-11-19",
+  "model": "deterministic-mock",
+  "n_cases": 42,
+  "summary": {
+    "total": 42,
+    "correct": 42,
+    "accuracy": 1.0,
+    "by_category": {
+      "answerable": {
+        "n": 20,
+        "correct": 20,
+        "accuracy": 1.0
+      },
+      "citation-sensitive": {
+        "n": 10,
+        "correct": 10,
+        "accuracy": 1.0
+      },
+      "refusal-required": {
+        "n": 12,
+        "correct": 12,
+        "accuracy": 1.0
+      }
+    },
+    "source_hit_rate": 0.967,
+    "citation_valid_rate": 1.0,
+    "refusals": 12
+  },
+  "cases": [
+    {
+      "id": "a01",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/body.md"
+    },
+    {
+      "id": "a02",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/query-params.md"
+    },
+    {
+      "id": "a03",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/body.md"
+    },
+    {
+      "id": "a04",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/response-model.md"
+    },
+    {
+      "id": "a05",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/response-status-code.md"
+    },
+    {
+      "id": "a06",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/cors.md"
+    },
+    {
+      "id": "a07",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/background-tasks.md"
+    },
+    {
+      "id": "a08",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/static-files.md"
+    },
+    {
+      "id": "a09",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "advanced/async-tests.md"
+    },
+    {
+      "id": "a10",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/handling-errors.md"
+    },
+    {
+      "id": "a11",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/body.md"
+    },
+    {
+      "id": "a12",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/header-params.md"
+    },
+    {
+      "id": "a13",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/request-forms.md"
+    },
+    {
+      "id": "a14",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/request-files.md"
+    },
+    {
+      "id": "a15",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/sql-databases.md"
+    },
+    {
+      "id": "a16",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "dependencies/dependencies-with-yield.md"
+    },
+    {
+      "id": "a17",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/testing.md"
+    },
+    {
+      "id": "a18",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/middleware.md"
+    },
+    {
+      "id": "a19",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/body.md"
+    },
+    {
+      "id": "a20",
+      "category": "answerable",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/body.md"
+    },
+    {
+      "id": "r01",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "tutorial/response-model.md"
+    },
+    {
+      "id": "r02",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "tutorial/response-model.md"
+    },
+    {
+      "id": "r03",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "tutorial/path-operation-configuration.md"
+    },
+    {
+      "id": "r04",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "tutorial/response-model.md"
+    },
+    {
+      "id": "r05",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "tutorial/bigger-applications.md"
+    },
+    {
+      "id": "r06",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "tutorial/first-steps.md"
+    },
+    {
+      "id": "r07",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "advanced/events.md"
+    },
+    {
+      "id": "r08",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "dependencies/index.md"
+    },
+    {
+      "id": "r09",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "tutorial/response-status-code.md"
+    },
+    {
+      "id": "r10",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "tutorial/first-steps.md"
+    },
+    {
+      "id": "r11",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "dependencies/dependencies-with-yield.md"
+    },
+    {
+      "id": "r12",
+      "category": "refusal-required",
+      "expect": "refuse",
+      "refused": true,
+      "correct": true,
+      "source_hit": null,
+      "citations_valid": true,
+      "top_source": "tutorial/cors.md"
+    },
+    {
+      "id": "c01",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/response-status-code.md"
+    },
+    {
+      "id": "c02",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/testing.md"
+    },
+    {
+      "id": "c03",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "dependencies/dependencies-with-yield.md"
+    },
+    {
+      "id": "c04",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "advanced/events.md"
+    },
+    {
+      "id": "c05",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "advanced/testing-dependencies.md"
+    },
+    {
+      "id": "c06",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "tutorial/bigger-applications.md"
+    },
+    {
+      "id": "c07",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "advanced/websockets.md"
+    },
+    {
+      "id": "c08",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "dependencies/dependencies-in-path-operation-decorators.md"
+    },
+    {
+      "id": "c09",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": true,
+      "citations_valid": true,
+      "top_source": "dependencies/classes-as-dependencies.md"
+    },
+    {
+      "id": "c10",
+      "category": "citation-sensitive",
+      "expect": "answer",
+      "refused": false,
+      "correct": true,
+      "source_hit": false,
+      "citations_valid": true,
+      "top_source": "tutorial/path-operation-configuration.md"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "2026-11-19-markup-leak-into-answers",
+  "repo": "docs-answer",
+  "title": "HTML and mkdocs markup leaked into chunk text and generated answers",
+  "kind": "bug",
+  "found_date": "2026-11-19",
+  "found_by": "test",
+  "symptom": "<img> tags, mkdocs heading anchors { #slug }, admonition fences (///), bold/italic markers and code-span backticks survived into chunk text, so composed answers contained raw markup and half-truncated sentences at chunk edges.",
+  "reproduce": ["python -m docs_answer answer 'How do I serve static files?'"],
+  "expected": "Answers read as plain sentences; markup never reaches the answer text.",
+  "failing_revision": null,
+  "fix_commit": null,
+  "regression_test": "tests/test_docs_answer.py::test_chunk_strips_html + ::test_answer_text_has_no_html",
+  "root_cause": "_strip only removed code blocks and markdown images; extended to residual HTML, mkdocs anchors/admonitions, links-to-labels and emphasis spans. The sentence picker now also requires terminal punctuation, dropping chunk-edge fragments.",
+  "status": "open",
+  "bench_candidate": "no",
+  "bench_note": "Failing state predates the repo's first commit.",
+  "publishable": true,
+  "notes": ""
+}
