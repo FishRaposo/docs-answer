@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "unit": "vitest run",
     "e2e": "playwright test",
-    "serve:demo": "python scripts/serve_demo.py --port 3111 --base-path docs-answer"
+    "serve:demo": "python scripts/serve_demo.py --port 3113 --base-path docs-answer"
   },
   "dependencies": {
     "next": "^16.4.6",

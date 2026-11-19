@@ -1,0 +1,23 @@
+{
+  "id": "2026-11-19-demo-serve-port-collision",
+  "repo": "docs-answer",
+  "title": "e2e webServer port 3111 shared with sibling repos; a stale server from this repo broke client-portal's verify",
+  "kind": "bug",
+  "found_date": "2026-11-19",
+  "found_by": "review",
+  "symptom": "During Review B, client-portal's fresh-clone `python scripts/verify.py --e2e` timed out waiting for its webServer on port 3111 because a stale `serve_demo.py --port 3111 --base-path docs-answer` process from this repo's earlier verify run was still holding the port.",
+  "reproduce": [
+    "python scripts/serve_demo.py --port 3111 --base-path docs-answer &",
+    "cd ../client-portal && python scripts/verify.py --e2e  # e2e step times out on the webServer URL"
+  ],
+  "expected": "Each repo's demo e2e binds a port no sibling uses; a leftover server from one repo cannot break another's verify.",
+  "failing_revision": "d2dd12e59e0c596cbd43778696b1f0cd9f424bee",
+  "fix_commit": null,
+  "regression_test": "frontend/tests/e2e/core-journey.spec.ts asserts the origin port; playwright.config.ts port is now unique per repo (this repo: 3113).",
+  "root_cause": "The scaffold template hardcoded port 3111 for every repo's serve_demo webServer, and this repo instantiated it unchanged. Playwright can leave a spawned webServer behind when a run is interrupted, so a stale server here can poison any sibling's e2e that shares the port.",
+  "status": "open",
+  "bench_candidate": "no",
+  "bench_note": "Failure is environmental (a second process holding the port); not reproducible by a single bounded test inside this repo.",
+  "publishable": true,
+  "notes": "Same fix applied in client-portal (-> 3112); the scaffold template now assigns the next free port per new repo."
+}

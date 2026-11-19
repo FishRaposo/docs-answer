@@ -10,7 +10,7 @@ test("demo journey: ask -> cited answer -> why panel -> refusal", async ({ page 
   // Zero off-origin requests: every request must stay on the demo host.
   page.on("request", (r) => {
     const url = new URL(r.url());
-    expect(url.host).toBe("127.0.0.1:3111");
+    expect(url.host).toBe("127.0.0.1:3113");
   });
 
   await page.goto("");

@@ -10,7 +10,7 @@
 | Typecheck | `npm run typecheck` | clean | 2026-11-19 | PASS |
 | Lint | `npm run lint` | 0 errors | 2026-11-19 | PASS (2 vendored warnings) |
 | Unit | `npm run unit` | vitest green | 2026-11-19 | PASS |
-| pytest | `python -m pytest` | core 35 + backend 9 tests | 2026-11-19 | PASS (44) |
+| pytest | `python -m pytest` | core + backend tests | 2026-11-19 | PASS (54) |
 | Eval | `python -m docs_answer eval` | 42/42, source-hit 96.7%, citations 100% | 2026-11-19 | PASS |
 | Build | `npm run build` | static export | 2026-11-19 | PASS |
 | Demo build | `python scripts/build_demo.py` | `site/` under `/docs-answer/` | 2026-11-19 | PASS |
