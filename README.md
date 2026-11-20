@@ -46,3 +46,9 @@ Verify everything: `python scripts/verify.py --e2e` (typecheck, lint, vitest, py
 - One corpus only (38 FastAPI tutorial docs, MIT, committed). Questions outside it refuse by design.
 - The demo replays cached answers for eight questions; it does not answer free-form input.
 - No users, no persistence of anything except the local answer log, no production deployment.
+
+## Part of the stack
+
+[Client Portal](https://github.com/FishRaposo/client-portal) · [Deploy Doctor](https://github.com/FishRaposo/deploy-doctor) · [Rescue Scanner](https://github.com/FishRaposo/rescue-scanner) · [Triage Agent](https://github.com/FishRaposo/triage-agent) · [Fix Bench](https://github.com/FishRaposo/fix-bench)
+
+Two flagships and four supporting pieces. Client Portal is the other flagship; Deploy Doctor reads the failed build, Rescue Scanner audits the generated app, Triage Agent is the approval-gated workflow, and Fix Bench turns each real defect into a scored task.
