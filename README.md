@@ -66,3 +66,6 @@ Verify everything: `python scripts/verify.py --e2e` (typecheck, lint, vitest, py
 [Client Portal](https://github.com/FishRaposo/client-portal) · [Deploy Doctor](https://github.com/FishRaposo/deploy-doctor) · [Rescue Scanner](https://github.com/FishRaposo/rescue-scanner) · [Triage Agent](https://github.com/FishRaposo/triage-agent) · [Fix Bench](https://github.com/FishRaposo/fix-bench)
 
 Two flagships and four supporting pieces. Client Portal is the other flagship; Deploy Doctor reads the failed build, Rescue Scanner audits the generated app, Triage Agent is the approval-gated workflow, and Fix Bench turns each real defect into a scored task.
+---
+
+Built by [Vinícius Raposo](https://fishraposo.github.io) — more work, and contact for fixed-price engagements.
