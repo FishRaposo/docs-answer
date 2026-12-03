@@ -1,5 +1,19 @@
 # Docs Answer
 
+**Cited answers over a real documentation corpus — and honest refusals when the docs do not say.**
+
+A support bot that invents an API method costs more than no bot at all. Docs Answer answers only from the indexed documentation, attaches the source to every claim, and refuses when the corpus is silent.
+
+[**Live demo**](https://fishraposo.github.io/docs-answer/)
+
+## What you get
+
+- Every answer carries the passage it came from
+- Refusal when retrieval cannot support an answer
+- Evaluated against a fixed question set, including the unanswerable ones
+- FastAPI + Next.js, runnable offline
+
+---
 Cited answers — and honest refusals — over one real public documentation corpus. Ask a question the FastAPI tutorial covers and the answer comes back with `[n]` citations to retrieved passages; ask something the corpus doesn't cover and the system **refuses rather than guesses**. Retrieval is deterministic and local: SQLite FTS5 + a hashed-vector cosine + heading match, no model, no key, no network.
 
 ![Docs Answer — cited answers and honest refusals over a committed FastAPI corpus](docs/images/portfolio/cover.png)
